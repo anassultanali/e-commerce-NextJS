@@ -3,22 +3,39 @@ import Link from "next/link";
 import React from "react";
 import test from "../../../../public/images/test.png";
 
-export default function Prodects() {
-  return (
-    <div className=" min-h-screen bg-amber-300 grid w-fit mx-auto grid-cols-1 justify-center sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 ">
+async function getData() {
+  const res = await fetch("https://dummyjson.com/products");
+  if (!res.ok) {
+    throw new Error("Failed to fetch data");
+  }
+  return res.json();
+}
 
-      <div className="bg-white h-fit w-[20rem] place-content-center  ">
-        <Link className="bg-amber-50" href={"prodects/id"}>
-          <Image src={test} alt="test" />
-          <div>
-            <h1>العنوان</h1>
-            <p>الوصفالوصفالوصفالوصف الوصف الوصف الوصف الوصف الوصف</p>
-          </div>
-        </Link>
-      </div>
-     
+export default async function Prodects() {
+  const prodectsData = await getData();
+  console.log("Stay safe")
+  return (
+    <div className=" min-h-screen my-6 grid w-fit mx-auto grid-cols-1 justify-center sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 ">
+      {
+        prodectsData.products.map((prodect) => {
+          return (
+            <div key={prodect.id} className="border-2 border-[#6c63ff] rounded-t-4xl   overscroll-auto w-[20rem] place-content-center  ">
+              <Link className="bg-amber-50" href={`prodects/${prodect.id}`}>
+                <Image src={prodect.thumbnail} width={400} height={400} alt={prodect.title} />
+                <div className="bg-[#6c63ff] h-[8rem]  text-white flex flex-col items-center text-center justify-center gap-2">
+                  <p>${prodect.price.toFixed(2)}</p>
+                  <h1 className="text-[1.5rem] font-bold  " >{prodect.title}</h1>
+                  
+                </div>
+              </Link>
+            </div>
+          );
+        })
+      }
+
+
+
       
-  
     </div>
   );
 }

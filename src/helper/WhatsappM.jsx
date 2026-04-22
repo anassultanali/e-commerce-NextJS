@@ -5,7 +5,7 @@ import React from "react";
 
 export default function WhatsappM({ prodect }) {
   const phoneNumber = "+967779208780";
-  const message = `السلام عليكم أريد شراء المنتج: ${prodect.name}
+  const message = `السلام عليكم أريد شراء المنتج: ${prodect.title}
     بسعر: ${prodect.price}
     الوصف: ${prodect.description}
     رقم المنتج: ${prodect.id}`;
