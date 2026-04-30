@@ -19,11 +19,11 @@ export default async function Prodects() {
       {
         prodectsData.products.map((prodect) => {
           return (
-            <div key={prodect.id} className="border-2 border-[#6c63ff] rounded-t-4xl   overscroll-auto w-[20rem] place-content-center  ">
+            <div key={prodect.id} className="CARD border-2 border-[#e1e1e2] rounded-t-4xl   overscroll-auto w-[20rem] place-content-center shadow shadow-black  ">
               <Link className="bg-amber-50" href={`prodects/${prodect.id}`}>
                 <Image src={prodect.thumbnail} width={400} height={400} alt={prodect.title} />
                 <div className="bg-[#6c63ff] h-[8rem]  text-white flex flex-col items-center text-center justify-center gap-2">
-                  <p>${prodect.price.toFixed(2)}</p>
+                  <p className="bg-green-500 p-1 rounded ">{prodect.price} ريال</p>
                   <h1 className="text-[1.5rem] font-bold  " >{prodect.title}</h1>
                   
                 </div>

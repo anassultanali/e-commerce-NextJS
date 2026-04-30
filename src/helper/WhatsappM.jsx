@@ -14,3 +14,6 @@ export default function WhatsappM({ prodect }) {
    أطلب الأن عبر واتساب
   </a>;
 }
+ 
+
+

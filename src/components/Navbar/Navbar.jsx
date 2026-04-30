@@ -10,8 +10,9 @@ export default function Navbar() {
         {navItems.map((item) => (
           <Link
             key={item.id}
-            className="hover:text-[#6c63ff] text-[1.2rem] p-2"
+            className="bg-[#6c63ff] text-white rounded  text-[1.2rem] mx-2 p-1"
             href={item.url}
+            
           >
             {item.title}
           </Link>
